@@ -3,41 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ff">
+  <meta name="theme-color" content="#EDF4FB">
   <title>Заявки PRO</title>
+
   <style>
     :root {
-      --bg: #f7f4ff;
-      --surface: #fff;
-      --text: #29243a;
-      --muted: #817a91;
-      --line: #ebe6f3;
-      --purple: #7554c8;
-      --purple-dark: #6242b4;
-      --purple-pale: #f1ebfc;
-      --shadow: 0 12px 34px rgba(62, 43, 94, .08);
-      --radius: 18px;
+      --bg-light: #EDF4FB;
+      --bg-mid: #C9DCF0;
+      --bg-deep: #AEC6E2;
+      --steel: #426B8F;
+      --steel-dark: #315574;
+      --steel-pale: #E7F0F8;
+      --text: #29243A;
+      --muted: #6C7480;
+      --line: #E0E6ED;
+      --surface: #FFFFFF;
+      --danger: #A53D45;
+      --danger-bg: #FCEBED;
+      --danger-border: #EBC5C9;
+
+      --status-new-bg: #DCEBFA;
+      --status-new-text: #1E5A8F;
+      --status-new-border: #B7D4EF;
+      --status-working-bg: #E6DEF7;
+      --status-working-text: #5B3E8F;
+      --status-working-border: #CFC2EC;
+      --status-waiting-bg: #FBE7D6;
+      --status-waiting-text: #9A5A22;
+      --status-waiting-border: #F2CFAF;
+      --status-done-bg: #D8F0E0;
+      --status-done-text: #1F6B41;
+      --status-done-border: #B4E0C4;
+      --status-rejected-bg: #FBDADA;
+      --status-rejected-text: #9E3030;
+      --status-rejected-border: #F2B9B9;
+
+      --shadow: 0 10px 28px rgba(47, 68, 88, .10);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
 
+    [hidden] { display: none !important; }
+
     body {
+      min-height: 100vh;
       margin: 0;
       color: var(--text);
-      background:
-        radial-gradient(ellipse at 8% 0%, #eee6ff 0, transparent 35%),
-        var(--bg);
+      background-color: var(--bg-light);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 8% 12%,
+          rgba(201, 220, 240, .96) 0%, transparent 73%),
+        radial-gradient(ellipse 80% 58% at 95% 38%,
+          rgba(174, 198, 226, .78) 0%, transparent 74%),
+        radial-gradient(ellipse 85% 50% at 28% 100%,
+          rgba(215, 227, 239, .9) 0%, transparent 72%),
+        linear-gradient(145deg, #F4F7FA 0%, var(--bg-light) 38%, var(--bg-mid) 72%, var(--bg-deep) 100%);
+      background-attachment: fixed;
       font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     header {
-      background: rgba(255, 255, 255, .88);
-      border-bottom: 1px solid var(--line);
-      padding: 15px 20px;
+      padding: 13px 20px;
+      background: rgba(255, 255, 255, .84);
+      border-bottom: 1px solid rgba(218, 227, 236, .9);
     }
 
     .header-inner, main {
-      width: min(100% - 32px, 960px);
+      width: min(100% - 32px, 760px);
       margin: 0 auto;
     }
 
@@ -52,7 +85,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 750;
       letter-spacing: -.4px;
     }
@@ -60,79 +93,78 @@
     .brand-icon {
       display: grid;
       place-items: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      color: white;
-      background: linear-gradient(135deg, #a68be4, #7554c8);
-      box-shadow: 0 5px 14px rgba(117, 84, 200, .2);
+      width: 35px;
+      height: 35px;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(145deg, #5B83A5, #365F82);
     }
 
-    main { padding: 30px 0 52px; }
+    main { padding: 25px 0 42px; }
 
     .intro {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 17px;
     }
 
     .intro h1 {
       margin: 0;
-      font-size: clamp(24px, 4vw, 31px);
-      letter-spacing: -.8px;
+      font-size: clamp(23px, 4vw, 29px);
+      letter-spacing: -.7px;
     }
 
-    .intro p { margin: 5px 0 0; color: var(--muted); }
+    .intro p { margin: 4px 0 0; color: var(--muted); }
 
     .demo-badge {
-      padding: 8px 12px;
-      border: 1px solid #e6dcf7;
+      padding: 7px 10px;
+      border: 1px solid #D2DEE9;
       border-radius: 999px;
-      color: #684bb0;
-      background: #f3edfc;
-      font-size: 13px;
+      color: #40566A;
+      background: rgba(255, 255, 255, .78);
+      font-size: 12px;
       white-space: nowrap;
     }
 
     .panel, .request {
-      border: 1px solid rgba(235, 230, 243, .95);
+      border: 1px solid rgba(222, 230, 237, .96);
       border-radius: var(--radius);
       background: var(--surface);
       box-shadow: var(--shadow);
     }
 
-    .panel { padding: 22px; margin-bottom: 20px; }
+    .panel { padding: 18px; margin-bottom: 15px; }
 
     .panel-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin: 0 0 18px;
-      font-size: 18px;
+      gap: 9px;
+      margin: 0 0 14px;
+      font-size: 17px;
     }
 
     .title-icon {
       display: grid;
       place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      color: var(--purple);
-      background: var(--purple-pale);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      color: var(--steel-dark);
+      background: var(--steel-pale);
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px;
+      gap: 12px;
     }
 
     label {
       display: block;
-      margin-bottom: 7px;
-      color: #514a60;
+      margin-bottom: 6px;
+      color: #514F58;
       font-size: 13px;
       font-weight: 650;
     }
@@ -140,93 +172,212 @@
     input, textarea, select {
       width: 100%;
       border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 12px 13px;
+      border-radius: 10px;
+      padding: 10px 12px;
       color: var(--text);
-      background: #fdfcff;
+      background: #fff;
       font: inherit;
       outline: none;
-      transition: border-color .16s, box-shadow .16s, background .16s;
+      transition: border-color .16s, box-shadow .16s;
     }
 
     input:focus, textarea:focus, select:focus {
-      border-color: #b49cde;
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(117, 84, 200, .1);
+      border-color: #7898B4;
+      box-shadow: 0 0 0 3px rgba(66, 107, 143, .14);
     }
 
-    textarea { min-height: 92px; resize: vertical; }
+    textarea { min-height: 78px; resize: vertical; }
     .full { grid-column: 1 / -1; }
 
     button {
       border: 0;
-      border-radius: 11px;
-      padding: 12px 17px;
-      color: white;
-      background: linear-gradient(135deg, #9272d5, var(--purple));
-      box-shadow: 0 5px 12px rgba(117, 84, 200, .2);
+      border-radius: 10px;
+      padding: 10px 15px;
+      color: #fff;
+      background: var(--steel);
+      box-shadow: 0 4px 10px rgba(49, 85, 116, .18);
       font: inherit;
       font-weight: 650;
       cursor: pointer;
-      transition: transform .15s, box-shadow .15s;
+      transition: background .15s, transform .15s, box-shadow .15s;
     }
 
     button:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 17px rgba(117, 84, 200, .25);
+      background: var(--steel-dark);
+      box-shadow: 0 6px 14px rgba(49, 85, 116, .23);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(66, 107, 143, .28);
+      outline-offset: 2px;
     }
 
     button.help {
-      padding: 9px 12px;
-      color: var(--purple-dark);
-      background: var(--purple-pale);
+      padding: 8px 11px;
+      color: #355A79;
+      background: var(--steel-pale);
+      border: 1px solid #D2E0EC;
       box-shadow: none;
       white-space: nowrap;
     }
 
+    button.help:hover { background: #DCE9F3; }
+
     .toolbar {
       display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: 1fr 190px;
+      gap: 9px;
+      margin-bottom: 13px;
     }
 
     .request {
-      padding: 18px 20px;
-      margin-bottom: 12px;
-      transition: transform .18s, box-shadow .18s;
-    }
-
-    .request:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(62, 43, 94, .11);
+      padding: 15px 17px;
+      margin-bottom: 10px;
     }
 
     .request-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .request h3 { margin: 0 0 7px; font-size: 16px; }
-    .request p { margin: 6px 0; white-space: pre-wrap; }
-    .request-meta { color: var(--muted); font-size: 13px; }
-    .status-select { width: auto; min-width: 175px; background: #faf8fe; }
-    .empty { padding: 28px 16px; text-align: center; color: var(--muted); }
+    .request h3 { margin: 0 0 6px; font-size: 15px; }
+    .request p { margin: 5px 0; white-space: pre-wrap; }
+    .request-meta { color: var(--muted); font-size: 12px; }
+
+    .request-actions {
+      display: flex;
+      flex-shrink: 0;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .status-select {
+      width: auto;
+      min-width: 145px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .status-select[data-status="Новая"] {
+      color: var(--status-new-text);
+      border-color: var(--status-new-border);
+      background-color: var(--status-new-bg);
+    }
+
+    .status-select[data-status="В работе"] {
+      color: var(--status-working-text);
+      border-color: var(--status-working-border);
+      background-color: var(--status-working-bg);
+    }
+
+    .status-select[data-status="Ждёт ответа"] {
+      color: var(--status-waiting-text);
+      border-color: var(--status-waiting-border);
+      background-color: var(--status-waiting-bg);
+    }
+
+    .status-select[data-status="Завершена"] {
+      color: var(--status-done-text);
+      border-color: var(--status-done-border);
+      background-color: var(--status-done-bg);
+    }
+
+    .status-select[data-status="Отклонено"] {
+      color: var(--status-rejected-text);
+      border-color: var(--status-rejected-border);
+      background-color: var(--status-rejected-bg);
+    }
+
+    button.delete-button {
+      padding: 9px 11px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      box-shadow: none;
+    }
+
+    button.delete-button:hover {
+      background: #F6DADD;
+      box-shadow: none;
+    }
+
+    .empty {
+      padding: 24px 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Внутреннее окно вместо системного alert() */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(28, 38, 50, .42);
+    }
+
+    .modal {
+      width: min(100%, 390px);
+      padding: 22px;
+      border: 1px solid #E0E6ED;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(25, 39, 54, .24);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .modal p {
+      margin: 0;
+      color: #5E6470;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    button.secondary-button {
+      color: #40566A;
+      background: #EEF3F7;
+      box-shadow: none;
+    }
+
+    button.secondary-button:hover { background: #E1EAF1; }
+
+    button.confirm-delete {
+      color: #fff;
+      background: #A53D45;
+      box-shadow: none;
+    }
+
+    button.confirm-delete:hover { background: #873039; }
 
     @media (max-width: 620px) {
-      header { padding: 13px 0; }
+      header { padding: 12px 0; }
       .intro { align-items: flex-start; flex-direction: column; }
       .form-grid, .toolbar { grid-template-columns: 1fr; }
       .full { grid-column: auto; }
       .request-top { flex-direction: column; }
-      .status-select { width: 100%; }
-      .panel { padding: 17px; }
-      .request { padding: 16px; }
+      .request-actions { width: 100%; }
+      .status-select { flex: 1; min-width: 0; }
+      .panel { padding: 15px; }
+      .request { padding: 14px; }
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="header-inner">
@@ -288,17 +439,28 @@
           <option>Ждёт ответа</option>
           <option>В работе</option>
           <option>Завершена</option>
+          <option>Отклонено</option>
         </select>
       </div>
       <div id="requests"></div>
     </section>
   </main>
 
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <p id="modalMessage"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </section>
+  </div>
+
   <script>
     const STORAGE_KEY = "zayavki-pro-demo";
-    const statuses = ["Новая", "Ждёт ответа", "В работе", "Завершена"];
+    const statuses = ["Новая", "Ждёт ответа", "В работе", "Завершена", "Отклонено"];
 
     let requests = [];
+    let pendingDeleteId = null;
+
     try {
       requests = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (!Array.isArray(requests)) requests = [];
@@ -310,16 +472,55 @@
     const list = document.querySelector("#requests");
     const search = document.querySelector("#search");
     const filter = document.querySelector("#filter");
+    const modalBackdrop = document.querySelector("#modalBackdrop");
+    const modalTitle = document.querySelector("#modalTitle");
+    const modalMessage = document.querySelector("#modalMessage");
+    const modalActions = document.querySelector("#modalActions");
 
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
     }
 
     function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;",
-        '"': "&quot;", "'": "&#039;"
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
       })[char]);
+    }
+
+    function closeModal() {
+      modalBackdrop.hidden = true;
+      pendingDeleteId = null;
+    }
+
+    function showHelp() {
+      modalTitle.textContent = "Как это работает?";
+      modalMessage.textContent =
+        "Добавьте заявку, указав описание и контакт. Меняйте её статус, находите обращения через поиск или фильтр. Удалённую заявку восстановить нельзя.";
+      modalActions.innerHTML =
+        '<button type="button" class="secondary-button" data-modal-close>Понятно</button>';
+      modalBackdrop.hidden = false;
+    }
+
+    function showDeleteConfirmation(id) {
+      pendingDeleteId = id;
+      modalTitle.textContent = "Удалить заявку?";
+      modalMessage.textContent =
+        "Заявка будет удалена из списка. Это действие нельзя отменить.";
+      modalActions.innerHTML = `
+        <button type="button" class="secondary-button" data-modal-close>Отмена</button>
+        <button type="button" class="confirm-delete" id="confirmDelete">Удалить</button>
+      `;
+      modalBackdrop.hidden = false;
+      document.querySelector("#confirmDelete").addEventListener("click", () => {
+        requests = requests.filter(request => request.id !== pendingDeleteId);
+        save();
+        closeModal();
+        render();
+      });
     }
 
     function render() {
@@ -327,12 +528,15 @@
       const selectedStatus = filter.value;
 
       const visible = requests.filter(request => {
-        const text = [
-          request.description, request.contact, request.name,
-          request.address, request.time
+        const searchableText = [
+          request.description,
+          request.contact,
+          request.name,
+          request.address,
+          request.time
         ].join(" ").toLowerCase();
 
-        return text.includes(query) &&
+        return searchableText.includes(query) &&
           (!selectedStatus || request.status === selectedStatus);
       });
 
@@ -355,25 +559,28 @@
               ${request.address ? `<p class="request-meta">Место: ${escapeHtml(request.address)}</p>` : ""}
               ${request.time ? `<p class="request-meta">Дата или время: ${escapeHtml(request.time)}</p>` : ""}
             </div>
-            <select class="status-select" aria-label="Статус заявки" data-id="${escapeHtml(request.id)}">
-              ${statuses.map(status => `
-                <option ${status === request.status ? "selected" : ""}>${status}</option>
-              `).join("")}
-            </select>
+
+            <div class="request-actions">
+              <select
+                class="status-select"
+                aria-label="Статус заявки"
+                data-id="${escapeHtml(request.id)}"
+                data-status="${escapeHtml(request.status)}"
+              >
+                ${statuses.map(status => `
+                  <option ${status === request.status ? "selected" : ""}>${status}</option>
+                `).join("")}
+              </select>
+              <button
+                type="button"
+                class="delete-button"
+                data-delete="${escapeHtml(request.id)}"
+                aria-label="Удалить заявку"
+              >Удалить</button>
+            </div>
           </div>
         </article>
       `).join("");
-
-      list.querySelectorAll(".status-select").forEach(select => {
-        select.addEventListener("change", event => {
-          const request = requests.find(item => item.id === event.target.dataset.id);
-          if (request) {
-            request.status = event.target.value;
-            save();
-            render();
-          }
-        });
-      });
     }
 
     form.addEventListener("submit", event => {
@@ -395,15 +602,37 @@
       render();
     });
 
+    list.addEventListener("change", event => {
+      if (!event.target.matches(".status-select")) return;
+
+      const request = requests.find(item => item.id === event.target.dataset.id);
+      if (request) {
+        request.status = event.target.value;
+        save();
+        render();
+      }
+    });
+
+    list.addEventListener("click", event => {
+      const deleteButton = event.target.closest("[data-delete]");
+      if (deleteButton) showDeleteConfirmation(deleteButton.dataset.delete);
+    });
+
     search.addEventListener("input", render);
     filter.addEventListener("change", render);
+    document.querySelector("#helpButton").addEventListener("click", showHelp);
 
-    document.querySelector("#helpButton").addEventListener("click", () => {
-      alert("Добавьте заявку, указав описание и контакт. Меняйте её статус и находите заявки через поиск или фильтр.");
+    modalBackdrop.addEventListener("click", event => {
+      if (event.target === modalBackdrop || event.target.closest("[data-modal-close]")) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !modalBackdrop.hidden) closeModal();
     });
 
     render();
   </script>
 </body>
 </html>
-
