@@ -1,487 +1,268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#EAF4FF">
-  <title>Заявки PRO</title>
-  <style>
-    :root {
-      --text: #211C35;
-      --muted: #68647A;
-      --line: #E3E5EF;
-      --surface: rgba(255, 255, 255, .94);
-      --violet: #5B2EFF;
-      --violet-dark: #4820D8;
-      --violet-pale: #F0EAFF;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заявки PRO</title>
+<style>
+  :root{
+    --bg:#05081a;
+    --bg2:#0a1030;
+    --glass:rgba(255,255,255,.06);
+    --glass-strong:rgba(255,255,255,.10);
+    --border:rgba(255,255,255,.12);
+    --text:#eef1ff;
+    --muted:#9aa3c7;
+    --accent:#6d6af7;
+    --accent2:#8b5cf6;
+    --cyan:#22d3ee;
+    --new:#7dd3fc;
+    --work:#c4b5fd;
+    --done:#6ee7b7;
+    --cancel:#fda4af;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* фоновые градиентные пятна, как на референсах */
+  .blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.5;z-index:0;pointer-events:none}
+  .b1{width:520px;height:520px;background:#312e81;top:-160px;left:-120px}
+  .b2{width:460px;height:460px;background:#4c1d95;bottom:-140px;right:-100px}
+  .b3{width:380px;height:380px;background:#0e7490;top:38%;left:55%;opacity:.35}
+  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:16px 20px 60px}
 
-      --status-new-bg: #DCEBFA;
-      --status-new-text: #1E5A8F;
-      --status-new-border: #B7D4EF;
-      --status-working-bg: #E6DEF7;
-      --status-working-text: #5B3E8F;
-      --status-working-border: #CFC2EC;
-      --status-waiting-bg: #FBE7D6;
-      --status-waiting-text: #9A5A22;
-      --status-waiting-border: #F2CFAF;
-      --status-done-bg: #D8F0E0;
-      --status-done-text: #1F6B41;
-      --status-done-border: #B4E0C4;
-      --status-rejected-bg: #FBDADA;
-      --status-rejected-text: #9E3030;
-      --status-rejected-border: #F2B9B9;
+  /* шапка */
+  header{display:flex;justify-content:space-between;align-items:center;padding:14px 0 22px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .logo-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 4px 18px rgba(109,106,247,.45)}
+  .logo-ic svg{width:20px;height:20px;fill:#fff}
+  .help-btn{
+    background:var(--glass-strong);border:1px solid var(--border);color:var(--text);
+    padding:10px 18px;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer;
+    backdrop-filter:blur(12px);transition:.2s;
+  }
+  .help-btn:hover{background:rgba(139,92,246,.25);border-color:rgba(139,92,246,.5)}
 
-      --shadow: 0 12px 32px rgba(48, 39, 91, .11);
-      --radius: 17px;
-    }
+  .hero{padding:6px 0 18px}
+  .hero h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .hero p{color:var(--muted);margin-top:6px}
+  .demo-badge{
+    display:inline-block;margin-top:12px;font-size:12px;color:var(--muted);
+    border:1px solid var(--border);background:var(--glass);
+    padding:6px 14px;border-radius:999px;backdrop-filter:blur(10px);
+  }
 
-    * { box-sizing: border-box; }
+  /* стеклянные карточки */
+  .card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:24px;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 12px 40px rgba(0,0,0,.35);
+    margin-bottom:22px;
+  }
+  .card h2{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:18px}
+  .card h2 .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.35)}
+  .card h2 .ic svg{width:17px;height:17px;stroke:#c4b5fd}
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      color: var(--text);
-      background-color: #EAF4FF;
-      background-image:
-        radial-gradient(ellipse 78% 52% at 7% 10%,
-          rgba(42, 255, 224, .78) 0%, transparent 73%),
-        radial-gradient(ellipse 75% 58% at 95% 30%,
-          rgba(111, 91, 255, .64) 0%, transparent 72%),
-        radial-gradient(ellipse 80% 55% at 25% 100%,
-          rgba(187, 79, 255, .48) 0%, transparent 72%),
-        linear-gradient(135deg, #F4FBFF 0%, #E9F0FF 48%, #E9E1FF 100%);
-      background-attachment: fixed;
-      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  input,textarea,select{
+    width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);
+    border-radius:14px;padding:13px 16px;color:var(--text);font-size:15px;
+    outline:none;transition:.2s;font-family:inherit;
+  }
+  input::placeholder,textarea::placeholder{color:#5d668c}
+  input:focus,textarea:focus,select:focus{
+    border-color:var(--accent);background:rgba(109,106,247,.10);
+    box-shadow:0 0 0 3px rgba(109,106,247,.22);
+  }
+  textarea{min-height:90px;resize:vertical}
+  select{appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa3c7' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;
+  }
+  select option{background:#121736;color:var(--text)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 
-    header {
-      padding: 13px 20px;
-      background: rgba(255, 255, 255, .76);
-      border-bottom: 1px solid rgba(255, 255, 255, .8);
-      backdrop-filter: blur(14px);
-    }
+  .btn{
+    display:inline-block;margin-top:20px;padding:14px 30px;border:none;border-radius:16px;
+    font-size:15px;font-weight:700;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 24px rgba(109,106,247,.45);transition:.2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,92,246,.55)}
+  .btn:active{transform:translateY(0)}
 
-    .header-inner, main {
-      width: min(100% - 32px, 760px);
-      margin: 0 auto;
-    }
+  /* поиск и фильтр */
+  .toolbar{display:grid;grid-template-columns:1fr 220px;gap:14px;margin-bottom:18px}
+  @media(max-width:640px){.toolbar{grid-template-columns:1fr}}
 
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+  /* заявки */
+  .req{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    border-radius:16px;padding:18px 20px;margin-bottom:14px;
+    display:flex;justify-content:space-between;gap:14px;align-items:flex-start;
+    transition:.2s;
+  }
+  .req:hover{background:rgba(255,255,255,.07)}
+  .req-main{flex:1;min-width:0}
+  .req-name{font-weight:700;font-size:17px}
+  .req-desc{margin:5px 0 10px;font-size:15px}
+  .req-meta{font-size:13px;color:var(--muted);line-height:1.7}
+  .req-meta span{color:#c3c9e8}
+  .status{
+    padding:9px 16px;border-radius:12px;font-size:13px;font-weight:700;
+    border:1px solid var(--border);cursor:pointer;min-width:130px;text-align:center;
+    appearance:none;background-repeat:no-repeat;background-position:right 12px center;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239aa3c7' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .st-new{background:rgba(125,211,252,.14);color:var(--new);border-color:rgba(125,211,252,.35)}
+  .st-work{background:rgba(196,181,253,.14);color:var(--work);border-color:rgba(196,181,253,.35)}
+  .st-done{background:rgba(110,231,183,.14);color:var(--done);border-color:rgba(110,231,183,.35)}
+  .st-cancel{background:rgba(253,164,175,.14);color:var(--cancel);border-color:rgba(253,164,175,.35)}
+  .del{color:#5d668c;font-size:12px;background:none;border:none;cursor:pointer;margin-top:8px;padding:0;transition:.2s}
+  .del:hover{color:var(--cancel)}
+  .empty{text-align:center;color:var(--muted);padding:30px 0;font-size:14px}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: -.4px;
-    }
-
-    .brand-icon {
-      display: grid;
-      place-items: center;
-      width: 35px;
-      height: 35px;
-      border-radius: 11px;
-      color: #fff;
-      background: linear-gradient(135deg, #20DCCB, #6036F5 75%);
-      box-shadow: 0 0 18px rgba(91, 46, 255, .35);
-    }
-
-    main { padding: 25px 0 42px; }
-
-    .intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 17px;
-    }
-
-    .intro h1 {
-      margin: 0;
-      font-size: clamp(23px, 4vw, 29px);
-      letter-spacing: -.7px;
-    }
-
-    .intro p { margin: 4px 0 0; color: var(--muted); }
-
-    .demo-badge {
-      padding: 7px 10px;
-      border: 1px solid rgba(91, 46, 255, .22);
-      border-radius: 999px;
-      color: #382276;
-      background: rgba(255, 255, 255, .78);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .panel, .request {
-      border: 1px solid rgba(255, 255, 255, .88);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
-    }
-
-    .panel { padding: 18px; margin-bottom: 15px; }
-
-    .panel-title {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 14px;
-      font-size: 17px;
-    }
-
-    .title-icon {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      color: #4820D8;
-      background: #EAE3FF;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      color: #49445A;
-      font-size: 13px;
-      font-weight: 650;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      color: var(--text);
-      background: #fff;
-      font: inherit;
-      outline: none;
-      transition: border-color .16s, box-shadow .16s;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: #8B70FF;
-      box-shadow: 0 0 0 3px rgba(91, 46, 255, .14);
-    }
-
-    textarea { min-height: 78px; resize: vertical; }
-    .full { grid-column: 1 / -1; }
-
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 15px;
-      color: #fff;
-      background: var(--violet);
-      box-shadow: 0 5px 15px rgba(91, 46, 255, .3);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform .15s, background .15s, box-shadow .15s;
-    }
-
-    button:hover {
-      transform: translateY(-1px);
-      background: var(--violet-dark);
-      box-shadow: 0 7px 18px rgba(91, 46, 255, .38);
-    }
-
-    button.help {
-      padding: 8px 11px;
-      color: #4326A2;
-      background: #EEE8FF;
-      box-shadow: none;
-      white-space: nowrap;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1fr 190px;
-      gap: 9px;
-      margin-bottom: 13px;
-    }
-
-    .request {
-      padding: 15px 17px;
-      margin-bottom: 10px;
-      transition: transform .16s, box-shadow .16s;
-    }
-
-    .request:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 34px rgba(48, 39, 91, .15);
-    }
-
-    .request-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .request h3 { margin: 0 0 6px; font-size: 15px; }
-    .request p { margin: 5px 0; white-space: pre-wrap; }
-    .request-meta { color: var(--muted); font-size: 12px; }
-
-    .status-select {
-      width: auto;
-      min-width: 150px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .status-select[data-status="Новая"] {
-      color: var(--status-new-text);
-      border-color: var(--status-new-border);
-      background-color: var(--status-new-bg) !important;
-    }
-
-    .status-select[data-status="В работе"] {
-      color: var(--status-working-text);
-      border-color: var(--status-working-border);
-      background-color: var(--status-working-bg) !important;
-    }
-
-    .status-select[data-status="Ждёт ответа"] {
-      color: var(--status-waiting-text);
-      border-color: var(--status-waiting-border);
-      background-color: var(--status-waiting-bg) !important;
-    }
-
-    .status-select[data-status="Завершена"] {
-      color: var(--status-done-text);
-      border-color: var(--status-done-border);
-      background-color: var(--status-done-bg) !important;
-    }
-
-    .status-select[data-status="Отклонено"] {
-      color: var(--status-rejected-text);
-      border-color: var(--status-rejected-border);
-      background-color: var(--status-rejected-bg) !important;
-    }
-
-    .empty {
-      padding: 24px 14px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    @media (max-width: 620px) {
-      header { padding: 12px 0; }
-      .intro { align-items: flex-start; flex-direction: column; }
-      .form-grid, .toolbar { grid-template-columns: 1fr; }
-      .full { grid-column: auto; }
-      .request-top { flex-direction: column; }
-      .status-select { width: 100%; }
-      .panel { padding: 15px; }
-      .request { padding: 14px; }
-    }
-  </style>
+  /* модалка */
+  .modal-bg{position:fixed;inset:0;background:rgba(3,5,16,.7);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{max-width:460px;width:100%;background:#101638;border:1px solid var(--border);
+    border-radius:22px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+  .modal h3{margin-bottom:12px;font-size:19px}
+  .modal p{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:10px}
+  .modal .btn{width:100%;margin-top:10px}
+</style>
 </head>
 <body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="wrap">
+
   <header>
-    <div class="header-inner">
-      <div class="brand"><span class="brand-icon">✦</span>Заявки PRO</div>
-      <button class="help" type="button" id="helpButton">Как это работает?</button>
+    <div class="logo">
+      <div class="logo-ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+      Заявки PRO
     </div>
+    <button class="help-btn" onclick="document.getElementById('modal').classList.add('open')">Как это работает?</button>
   </header>
 
-  <main>
-    <section class="intro">
+  <div class="hero">
+    <h1>Заявки клиентов</h1>
+    <p>Все обращения — в одном удобном месте.</p>
+    <span class="demo-badge">Демо · данные только в этом браузере</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Новая заявка</h2>
+    <label>Описание запроса *</label>
+    <textarea id="desc" placeholder="Что нужно сделать или обсудить?"></textarea>
+    <div class="grid2">
       <div>
-        <h1>Заявки клиентов</h1>
-        <p>Все обращения — в одном удобном месте.</p>
+        <label>Контактная информация *</label>
+        <input id="contact" placeholder="Телефон, Telegram или email">
       </div>
-      <span class="demo-badge">Демо · данные только в этом браузере</span>
-    </section>
-
-    <section class="panel">
-      <h2 class="panel-title"><span class="title-icon">＋</span>Новая заявка</h2>
-      <form id="requestForm" class="form-grid">
-        <div class="full">
-          <label for="description">Описание запроса *</label>
-          <textarea id="description" required placeholder="Что нужно сделать или обсудить?"></textarea>
-        </div>
-
-        <div>
-          <label for="contact">Контактная информация *</label>
-          <input id="contact" required placeholder="Телефон, Telegram или email">
-        </div>
-
-        <div>
-          <label for="name">Имя клиента</label>
-          <input id="name" placeholder="Необязательно">
-        </div>
-
-        <div>
-          <label for="address">Место или адрес</label>
-          <input id="address" placeholder="Необязательно">
-        </div>
-
-        <div>
-          <label for="time">Дата или удобное время</label>
-          <input id="time" placeholder="Необязательно">
-        </div>
-
-        <div class="full">
-          <button type="submit">Добавить заявку</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel">
-      <h2 class="panel-title"><span class="title-icon">☷</span>Список заявок</h2>
-      <div class="toolbar">
-        <input id="search" type="search" placeholder="Поиск по заявкам и контактам">
-        <select id="filter" aria-label="Фильтр по статусу">
-          <option value="">Все статусы</option>
-          <option>Новая</option>
-          <option>Ждёт ответа</option>
-          <option>В работе</option>
-          <option>Завершена</option>
-          <option>Отклонено</option>
-        </select>
+      <div>
+        <label>Имя клиента</label>
+        <input id="name" placeholder="Необязательно">
       </div>
-      <div id="requests"></div>
-    </section>
-  </main>
+      <div>
+        <label>Место или адрес</label>
+        <input id="place" placeholder="Необязательно">
+      </div>
+      <div>
+        <label>Дата или удобное время</label>
+        <input id="time" placeholder="Необязательно">
+      </div>
+    </div>
+    <button class="btn" onclick="addReq()">Добавить заявку</button>
+  </div>
 
-  <script>
-    const STORAGE_KEY = "zayavki-pro-demo";
-    const statuses = ["Новая", "Ждёт ответа", "В работе", "Завершена", "Отклонено"];
+  <div class="card">
+    <h2><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Список заявок</h2>
+    <div class="toolbar">
+      <input id="search" placeholder="Поиск по заявкам и контактам" oninput="render()">
+      <select id="filter" onchange="render()">
+        <option value="">Все статусы</option>
+        <option>Новая</option>
+        <option>В работе</option>
+        <option>Выполнена</option>
+        <option>Отменена</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
 
-    let requests = [];
-    try {
-      requests = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      if (!Array.isArray(requests)) requests = [];
-    } catch {
-      requests = [];
-    }
+<div class="modal-bg" id="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <h3>Как это работает?</h3>
+    <p>1. Клиент оставляет заявку — вы вносите описание, контакт и детали в форму выше.</p>
+    <p>2. Заявка появляется в списке. Меняйте статус прямо в карточке: «Новая» → «В работе» → «Выполнена».</p>
+    <p>3. Используйте поиск и фильтр по статусам, чтобы быстро находить нужные обращения.</p>
+    <p>В демо-режиме все данные хранятся локально в вашем браузере.</p>
+    <button class="btn" onclick="document.getElementById('modal').classList.remove('open')">Понятно</button>
+  </div>
+</div>
 
-    const form = document.querySelector("#requestForm");
-    const list = document.querySelector("#requests");
-    const search = document.querySelector("#search");
-    const filter = document.querySelector("#filter");
-
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
-    }
-
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[char]);
-    }
-
-    function render() {
-      const query = search.value.trim().toLowerCase();
-      const selectedStatus = filter.value;
-
-      const visible = requests.filter(request => {
-        const text = [
-          request.description,
-          request.contact,
-          request.name,
-          request.address,
-          request.time
-        ].join(" ").toLowerCase();
-
-        return text.includes(query) &&
-          (!selectedStatus || request.status === selectedStatus);
-      });
-
-      if (!visible.length) {
-        list.innerHTML = `<div class="empty">${
-          requests.length
-            ? "По заданным условиям заявок не найдено."
-            : "Заявок пока нет — добавьте первую."
-        }</div>`;
-        return;
-      }
-
-      list.innerHTML = visible.map(request => `
-        <article class="request">
-          <div class="request-top">
-            <div>
-              <h3>${escapeHtml(request.name || "Клиент")}</h3>
-              <p>${escapeHtml(request.description)}</p>
-              <p class="request-meta">Контакт: ${escapeHtml(request.contact)}</p>
-              ${request.address ? `<p class="request-meta">Место: ${escapeHtml(request.address)}</p>` : ""}
-              ${request.time ? `<p class="request-meta">Дата или время: ${escapeHtml(request.time)}</p>` : ""}
-            </div>
-            <select
-              class="status-select"
-              aria-label="Статус заявки"
-              data-id="${escapeHtml(request.id)}"
-              data-status="${escapeHtml(request.status)}"
-            >
-              ${statuses.map(status => `
-                <option ${status === request.status ? "selected" : ""}>${status}</option>
-              `).join("")}
-            </select>
-          </div>
-        </article>
-      `).join("");
-
-      list.querySelectorAll(".status-select").forEach(select => {
-        select.addEventListener("change", event => {
-          const request = requests.find(item => item.id === event.target.dataset.id);
-          if (request) {
-            request.status = event.target.value;
-            save();
-            render();
-          }
-        });
-      });
-    }
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-
-      requests.unshift({
-        id: (crypto.randomUUID && crypto.randomUUID()) ||
-          `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-        description: document.querySelector("#description").value.trim(),
-        contact: document.querySelector("#contact").value.trim(),
-        name: document.querySelector("#name").value.trim(),
-        address: document.querySelector("#address").value.trim(),
-        time: document.querySelector("#time").value.trim(),
-        status: "Новая"
-      });
-
-      save();
-      form.reset();
-      render();
-    });
-
-    search.addEventListener("input", render);
-    filter.addEventListener("change", render);
-
-    document.querySelector("#helpButton").addEventListener("click", () => {
-      alert("Добавьте заявку, указав описание и контакт. Меняйте её статус и находите заявки через поиск или фильтр.");
-    });
-
-    render();
-  </script>
+<script>
+const KEY='zayavki_pro_v2';
+let reqs=JSON.parse(localStorage.getItem(KEY)||'null')||[
+  {id:1,name:'Маша',desc:'Приклеить ресницы',contact:'43434343',place:'Дом уу',time:'13:00 - 16:00',status:'Новая'},
+  {id:2,name:'Макс',desc:'Поклеить обои',contact:'12345566777',place:'Хутор',time:'03.12 весь день',status:'Новая'}
+];
+const stClass={'Новая':'st-new','В работе':'st-work','Выполнена':'st-done','Отменена':'st-cancel'};
+function save(){localStorage.setItem(KEY,JSON.stringify(reqs))}
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addReq(){
+  const d=document.getElementById('desc').value.trim();
+  const c=document.getElementById('contact').value.trim();
+  if(!d||!c){alert('Заполните описание и контакт');return}
+  reqs.unshift({id:Date.now(),name:document.getElementById('name').value.trim(),desc:d,contact:c,
+    place:document.getElementById('place').value.trim(),time:document.getElementById('time').value.trim(),status:'Новая'});
+  ['desc','contact','name','place','time'].forEach(i=>document.getElementById(i).value='');
+  save();render();
+}
+function setStatus(id,v){reqs.find(r=>r.id===id).status=v;save()}
+function delReq(id){reqs=reqs.filter(r=>r.id!==id);save();render()}
+function render(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const f=document.getElementById('filter').value;
+  const list=document.getElementById('list');
+  const items=reqs.filter(r=>{
+    const hay=(r.desc+' '+r.contact+' '+(r.name||'')+' '+(r.place||'')).toLowerCase();
+    return hay.includes(q)&&(!f||r.status===f);
+  });
+  if(!items.length){list.innerHTML='<div class="empty">Заявок не найдено</div>';return}
+  list.innerHTML=items.map(r=>`
+    <div class="req">
+      <div class="req-main">
+        <div class="req-name">${esc(r.name)||'Без имени'}</div>
+        <div class="req-desc">${esc(r.desc)}</div>
+        <div class="req-meta">
+          Контакт: <span>${esc(r.contact)}</span><br>
+          ${r.place?'Место: <span>'+esc(r.place)+'</span><br>':''}
+          ${r.time?'Дата или время: <span>'+esc(r.time)+'</span>':''}
+        </div>
+        <button class="del" onclick="delReq(${r.id})">Удалить</button>
+      </div>
+      <select class="status ${stClass[r.status]}" onchange="setStatus(${r.id},this.value);this.className='status '+stClass[this.value]">
+        ${['Новая','В работе','Выполнена','Отменена'].map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>`).join('');
+}
+render();
+</script>
 </body>
 </html>
